@@ -1,6 +1,6 @@
 # `sesh` Ghostty Alfred Workflow
 
-English | 中文 (README_zh.md)
+English | [中文](README_zh.md)
 
 <img width="480"  src="assets/img.png">
 

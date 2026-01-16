@@ -2,6 +2,8 @@
 
 English (README.md) | 中文
 
+<img width="480"  src="assets/img.png">
+
 本工作流提供闪电般快速的会话搜索、过滤和切换功能，支持 `sesh`（一个 tmux 会话管理器），使用 Ghostty 作为终端模拟器。
 
 ## ✨ 功能特性
@@ -66,7 +68,7 @@ tmux 采用 `C-a` 作为前缀键，并在分屏时保持当前路径，这与 G
 
 每个会话项显示：
 - **标题**：会话名称
-- **副标题**：来源（tmux/zoxide/config）+ 路径 + 状态（如果是活跃会话则显示 attached）
+- **副标题**：来源（tmux/zoxide/config）+ 路径（tmux/zoxide 仅显示最后一级）+ 状态（如果是活跃会话则显示 attached）
 
 ### 排序逻辑
 

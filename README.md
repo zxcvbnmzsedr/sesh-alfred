@@ -2,7 +2,10 @@
 
 English | 中文 (README_zh.md)
 
-This workflow provides lightning-fast session search, filtering, and switching for `sesh` (a tmux session manager), using a configurable terminal emulator (default: Ghostty).
+<img width="480"  src="assets/img.png">
+
+This workflow provides lightning-fast session search, filtering, and switching for `sesh` (a tmux session manager),
+using a configurable terminal emulator (default: Ghostty).
 
 ## ✨ Features
 
@@ -68,12 +71,14 @@ the pane path when creating new splits.
 ### Session Display
 
 Each session item shows:
+
 - **Title**: Session name
-- **Subtitle**: Source (tmux/zoxide/config) + Path + Status (attached if active)
+- **Subtitle**: Source (tmux/zoxide/config) + Path (tmux/zoxide show last segment only) + Status (attached if active)
 
 ### Sorting Logic
 
 Sessions are sorted intelligently:
+
 1. **Active sessions first**: Currently attached tmux sessions appear at the top
 2. **Other sessions**: Non-attached sessions and directory suggestions follow
 
@@ -82,14 +87,14 @@ Sessions are sorted intelligently:
 The workflow consists of two main scripts:
 
 - **`sesh_list.sh`**:
-  - Calls `sesh list --json` to fetch all sessions
-  - Uses JavaScript for Automation (JXA) for client-side filtering and sorting
-  - Filters sessions based on your search query across name and path
-  - Separates active (attached) and inactive sessions
+    - Calls `sesh list --json` to fetch all sessions
+    - Uses JavaScript for Automation (JXA) for client-side filtering and sorting
+    - Filters sessions based on your search query across name and path
+    - Separates active (attached) and inactive sessions
 
 - **`open_session.sh`**:
-  - Executes `sesh connect --switch <session>` to attach/switch to the session
-  - Opens the configured terminal app (via `SESH_TERMINAL_APP`, default: Ghostty)
+    - Executes `sesh connect --switch <session>` to attach/switch to the session
+    - Opens the configured terminal app (via `SESH_TERMINAL_APP`, default: Ghostty)
 
 ## Install
 
@@ -144,6 +149,7 @@ ls -la $(which sesh)
 ```
 
 Or modify the script to use absolute paths:
+
 ```bash
 /opt/homebrew/bin/sesh list --json
 ```
@@ -155,7 +161,8 @@ Or modify the script to use absolute paths:
 
 ### Configure Terminal App in Alfred
 
-Set the workflow environment variable `SESH_TERMINAL_APP` in Alfred (Workflow Variables panel) to the app name or full path. Examples:
+Set the workflow environment variable `SESH_TERMINAL_APP` in Alfred (Workflow Variables panel) to the app name or full
+path. Examples:
 
 ```bash
 SESH_TERMINAL_APP=Ghostty
@@ -180,18 +187,20 @@ If this command fails, check your sesh configuration.
 This is optional and only needed if you want to use Ghostty with the provided keybindings.
 
 Key configurations:
+
 - **Theme**: `iTerm2 Solarized Dark`
 - **Font**: Hack + Noto Sans SC with size 12
 - **Working Directory**: Always start in home directory
 - **Key Bindings**:
-  - `Cmd+D` → `Ctrl+a %` (tmux vertical split)
-  - `Cmd+Shift+D` → `Ctrl+a "` (tmux horizontal split)
-  - `Cmd+[/]` → `Ctrl+a Left/Right` (pane navigation)
-  - `Cmd+W` → `Ctrl+a x` (close pane)
+    - `Cmd+D` → `Ctrl+a %` (tmux vertical split)
+    - `Cmd+Shift+D` → `Ctrl+a "` (tmux horizontal split)
+    - `Cmd+[/]` → `Ctrl+a Left/Right` (pane navigation)
+    - `Cmd+W` → `Ctrl+a x` (close pane)
 
 ### tmux Config (`.tmux.conf`)
 
 Key configurations:
+
 - **Prefix**: `Ctrl+a` (instead of default `Ctrl+b`)
 - **Split Panes**: Preserve current working directory
 - **Mouse Support**: Enabled with improved copy behavior
@@ -199,8 +208,8 @@ Key configurations:
 - **Performance**: 0ms escape time for faster response
 - **History**: 10,000 lines
 - **Auto Settings**:
-  - `detach-on-destroy off`: Don't exit tmux when closing a session
-  - Skip "kill-pane" confirmation prompt
+    - `detach-on-destroy off`: Don't exit tmux when closing a session
+    - Skip "kill-pane" confirmation prompt
 
 ## Project Structure
 

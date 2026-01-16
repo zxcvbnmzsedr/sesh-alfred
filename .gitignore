@@ -1,0 +1,5 @@
+.DS_Store
+/dist/
+*.alfredworkflow
+/workflow/prefs.plist
+.idea

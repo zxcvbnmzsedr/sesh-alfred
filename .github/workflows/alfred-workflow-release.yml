@@ -1,0 +1,48 @@
+name: Alfred Workflow Release
+
+on:
+  push:
+    tags: ["*"]
+
+env:
+  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+
+      - name: Create Changelog
+        shell: bash
+        run: |
+          count_tags="$(git tag | wc -l | tr -d ' ')"
+          if [[ "$count_tags" -ge 2 ]]; then
+            previous_tag="$(git tag --sort=-creatordate | head -2 | tail -1)"
+            ref="$previous_tag"
+          else
+            root_commit="$(git rev-list --max-parents=0 HEAD)"
+            ref="$root_commit"
+          fi
+          prev_commit_messages="$(git log "$ref"..HEAD^ --format='- %s' | \
+            sed -E "s/^- ([^ ]+): /- **\\1**: /")"
+          printf "### Changelog\n%s\n" "$prev_commit_messages" > CHANGELOG.txt
+
+      - name: Build .alfredworkflow
+        shell: bash
+        run: |
+          bash "./package_workflow.sh"
+
+      - name: Release
+        uses: softprops/action-gh-release@v1
+        with:
+          token: ${{ env.GITHUB_TOKEN }}
+          body_path: CHANGELOG.txt
+          files: Sesh.alfredworkflow

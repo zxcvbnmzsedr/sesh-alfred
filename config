@@ -1,0 +1,91 @@
+# This is the configuration file for Ghostty.
+#
+# This template file has been automatically created at the following
+# path since Ghostty couldn't find any existing config files on your system:
+#
+#   /Users/zhaotianzeng/Library/Application Support/com.mitchellh.ghostty/config
+#
+# The template does not set any default options, since Ghostty ships
+# with sensible defaults for all options. Users should only need to set
+# options that they want to change from the default.
+#
+# Run `ghostty +show-config --default --docs` to view a list of
+# all available config options and their default values.
+#
+# Additionally, each config option is also explained in detail
+# on Ghostty's website, at https://ghostty.org/docs/config.
+#
+# Ghostty can reload the configuration while running by using the menu
+# options or the bound key (default: Command + Shift + comma on macOS and
+# Control + Shift + comma on other platforms). Not all config options can be
+# reloaded while running; some only apply to new windows and others may require
+# a full restart to take effect.
+
+# Config syntax crash course
+# ==========================
+# # The config file consists of simple key-value pairs,
+# # separated by equals signs.
+# font-family = Iosevka
+# window-padding-x = 2
+#
+# # Spacing around the equals sign does not matter.
+# # All of these are identical:
+# key=value
+# key= value
+# key =value
+# key = value
+#
+# # Any line beginning with a # is a comment. It's not possible to put
+# # a comment after a config option, since it would be interpreted as a
+# # part of the value. For example, this will have a value of "#123abc":
+# background = #123abc
+#
+# # Empty values are used to reset config keys to default.
+# key =
+#
+# # Some config options have unique syntaxes for their value,
+# # which is explained in the docs for that config option.
+# # Just for example:
+# resize-overlay-duration = 4s 200ms
+theme = iTerm2 Solarized Dark
+
+# Always start new windows/tabs in the home directory instead of inheriting the
+# working directory of the previously focused window.
+window-inherit-working-directory = false
+working-directory = home
+font-family = Hack
+font-family = Noto Sans SC
+font-thicken = true
+font-size = 12
+window-inherit-font-size = false
+window-padding-x = 10
+window-padding-y = 10
+shell-integration-features = no-cursor
+cursor-style = block
+cursor-style-blink = true
+window-save-state = never
+term = xterm-256color
+
+
+# 使用 Cmd 键触发 tmux 分屏
+
+# 先禁用 Ghostty 的默认分屏行为
+keybind = super+d=unbind
+keybind = super+shift+d=unbind
+
+# 然后绑定为发送 tmux 命令序列
+# Cmd+D - 垂直分屏（发送 Ctrl+a % 给 tmux）
+keybind = super+d=text:\x01%
+
+# Cmd+Shift+D - 水平分屏（发送 Ctrl+a " 给 tmux）
+keybind = super+shift+d=text:\x01\"
+
+# Cmd+[ - 切换到左边窗格（发送 Ctrl+a Left）
+keybind = super+bracket_left=text:\x01\x1b[D
+
+# Cmd+] - 切换到右边窗格（发送 Ctrl+a Right）
+keybind = super+bracket_right=text:\x01\x1b[C
+
+# Cmd+W - 关闭窗格（发送 Ctrl+a x）
+keybind = super+w=unbind
+keybind = super+w=text:\x01x
